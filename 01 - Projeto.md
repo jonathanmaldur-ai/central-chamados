@@ -61,7 +61,7 @@ Loja (navegador)                          TI (painel)
 
 ## 4. Tipos de chamado (categorias)
 
-Estrutura definida pelo responsável em 23/10/2026 (decisões 26 a 29): **14 categorias e 253 problemas**, iguais para as 12 lojas e o CD. A lista completa, com tipo e prioridade padrão de cada problema, fica em [`config/categorias.tsv`](config/categorias.tsv), que é também a fonte usada para criar as categorias no GLPI.
+Estrutura definida pelo responsável em 23/10/2026 (decisões 26 a 29): **14 categorias e 248 problemas** (decisões 61 a 63), iguais para as 12 lojas e o CD. A lista completa, com tipo e prioridade padrão de cada problema, fica em [`config/categorias.tsv`](config/categorias.tsv), que é também a fonte usada para criar as categorias no GLPI.
 
 | Categoria | Grupos |
 |---|---|

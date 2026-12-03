@@ -38,7 +38,7 @@ Na tela inicial, clique em **Abrir chamado** e responda as perguntas; os campos 
     - **Frente de Caixa:** o número do caixa (ex.: 3).
     - **Troca de maquininha, pinpad ou TEF:** a adquirente (Cielo, Stone, Rede…) e o número de série, que fica na etiqueta atrás do aparelho.
     - **Impressora:** o modelo (na frente ou na etiqueta) e a mensagem que aparece, ou o que ela está fazendo.
-    - **Criar usuário:** nome completo, função, unidade e tipo de acesso do colaborador; para PDV e Administrativo, também o CPF.
+    - **Cadastro de novo colaborador** (em Acessos e Usuários): nome completo, CPF, data de admissão, cargo, setor, unidade e os acessos que ele vai precisar (computador, e-mail, PDV, Administrativo). Um chamado só, com todos os acessos marcados.
 6. **Descreva o que aconteceu:** o que você estava fazendo, o que apareceu na tela, desde quando acontece.
 7. **Foto ou print** (opcional, mas ajuda muito): uma foto da tela com o erro ou do equipamento. Tirou um print? Não precisa salvar: é só apertar **Ctrl+V** na página.
 8. **Isso está impedindo de vender ou de trabalhar?** Veja a seção 3.

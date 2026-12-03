@@ -24,8 +24,7 @@ A loja abre o chamado pelo formulário **Abrir chamado**; prioridade, tipo, unid
 | Número do caixa | Toda a Frente de Caixa |
 | Adquirente e número de série | Troca e movimentação de equipamentos de pagamento |
 | Modelo da impressora e mensagem | Impressoras |
-| Nome, função, unidade e tipo de acesso do colaborador | Criação de usuário |
-| CPF do colaborador | Criação de usuário do PDV e do Administrativo |
+| Nome completo, CPF, data de admissão, cargo, setor, unidade, acessos (Windows, e-mail, PDV, Administrativo) e, opcional, de quem copiar os acessos | Cadastro de novo colaborador |
 
 **O que as regras fazem na abertura, nesta ordem:**
 

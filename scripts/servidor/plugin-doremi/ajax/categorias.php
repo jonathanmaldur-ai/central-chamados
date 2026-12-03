@@ -11,7 +11,12 @@ Session::checkLoginUser();
 global $DB;
 $nomes = [];
 $pais = [];
-foreach ($DB->request(['SELECT' => ['id', 'itilcategories_id', 'completename', 'name'], 'FROM' => 'glpi_itilcategories']) as $c) {
+// Só as visíveis no portal: problemas aposentados ficam escondidos para não aparecerem na pesquisa (decisão 62).
+foreach ($DB->request([
+    'SELECT' => ['id', 'itilcategories_id', 'completename', 'name'],
+    'FROM'   => 'glpi_itilcategories',
+    'WHERE'  => ['is_helpdeskvisible' => 1],
+]) as $c) {
     $nomes[$c['id']] = $c['completename'];
     $pais[$c['id']] = [$c['itilcategories_id'], $c['name']];
 }

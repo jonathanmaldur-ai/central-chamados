@@ -515,6 +515,8 @@ TIPOS = {
     "numero": F + "QuestionType\\QuestionTypeNumber",
     "lista": F + "QuestionType\\QuestionTypeDropdown",
     "opcoes": F + "QuestionType\\QuestionTypeRadio",
+    "caixas": F + "QuestionType\\QuestionTypeCheckbox",
+    "data": F + "QuestionType\\QuestionTypeDateTime",
     "categoria": F + "QuestionType\\QuestionTypeItemDropdown",
     "anexo": F + "QuestionType\\QuestionTypeFile",
 }
@@ -575,9 +577,9 @@ def formulario(glpi):
     def lista(opcoes):
         return {"options": {uid("op-" + o): o for o in opcoes}, "is_multiple_dropdown": False}
 
+    setores = ["Frente de caixa", "Estoque", "Gerência", "Administrativo", "Diretoria", "E-commerce", "CD"]
     pergunta("quem", "Quem está abrindo o chamado?", "curto")
-    pergunta("setor", "Setor", "lista", extra=lista(["Frente de caixa", "Estoque", "Gerência", "Administrativo",
-                                                     "Diretoria", "E-commerce", "CD"]))
+    pergunta("setor", "Setor", "lista", extra=lista(setores))
     pergunta("grupo", "Qual o problema?", "lista", extra=lista(grupos),
              descricao="Digite para pesquisar: caixa, TEF, impressora, internet, senha…")
     for g in grupos:
@@ -590,12 +592,9 @@ def formulario(glpi):
     troca = next(g for g in grupos if "Troca e movimentação" in g)
     impressoras = [g for g in grupos if g.startswith("Impressoras")]
     criacao_grupo = "Acessos e Usuários > Criação e alteração de usuários"
-    criacao = [p for p in ("Criação de usuário do Windows", "Criação de usuário de e-mail",
-                           "Criação de usuário do PDV", "Criação de usuário do Administrativo")]
-    com_cpf = criacao[2:]
-
-    def problema_e(nome):
-        return se("problema-" + criacao_grupo, {"itemtype": "ITILCategory", "items_id": cats[criacao_grupo + " > " + nome]})
+    # Um só cadastro de colaborador, com tudo o que o TI precisa para criar os acessos (decisão 62).
+    cadastro = [se("problema-" + criacao_grupo,
+                   {"itemtype": "ITILCategory", "items_id": cats[criacao_grupo + " > Cadastro de novo colaborador"]})]
 
     pergunta("caixa", "Qual caixa exatamente? (número do caixa)", "numero",
              condicoes=[se("grupo", uid("op-" + g)) for g in pdv], logica="or")
@@ -608,11 +607,21 @@ def formulario(glpi):
     pergunta("mensagem", "Aparece alguma mensagem? Qual o problema de fato?", "longo",
              condicoes=[se("grupo", uid("op-" + g)) for g in impressoras], logica="or",
              descricao="Copie a mensagem como aparece, ou conte o que a impressora faz.")
-    for chave, nome in (("cnome", "Nome completo do colaborador"), ("cfuncao", "Função ou cargo"),
-                        ("cunidade", "Unidade do colaborador"), ("cacesso", "Tipo de acesso")):
-        pergunta(chave, nome, "curto", condicoes=[problema_e(p) for p in criacao], logica="or")
-    pergunta("cpf", "CPF do colaborador (só os 11 números)", "curto", condicoes=[problema_e(p) for p in com_cpf],
-             logica="or", descricao="Exigido pelo cadastro no sistema de vendas (decisão 28).")
+    pergunta("cnome", "Nome completo do colaborador", "curto", condicoes=cadastro)
+    pergunta("cpf", "CPF do colaborador (só os 11 números)", "curto", condicoes=cadastro,
+             descricao="Exigido pelo cadastro no sistema de vendas (decisões 28 e 62).")
+    pergunta("cadmissao", "Data de admissão", "data", condicoes=cadastro,
+             extra={"is_default_value_current_time": 0, "is_date_enabled": 1, "is_time_enabled": 0})
+    pergunta("cfuncao", "Cargo ou função", "curto", condicoes=cadastro,
+             descricao="Ex.: operador de caixa, vendedor, gerente, estoquista.")
+    pergunta("csetor", "Setor do colaborador", "lista", extra=lista(setores), condicoes=cadastro)
+    unidades_loja = [f"{u['Código']} {u['Nome']}" for u in ler_tsv("unidades.tsv")]
+    pergunta("cunidade", "Unidade do colaborador", "lista", extra=lista(unidades_loja), condicoes=cadastro)
+    acessos = ["Computador (Windows)", "E-mail", "PDV (frente de caixa)", "Administrativo"]
+    pergunta("cacessos", "Acessos que vai precisar", "caixas", extra={"options": lista(acessos)["options"]},
+             condicoes=cadastro, descricao="Pode marcar mais de um.")
+    pergunta("ccopia", "Mesmos acessos de qual colaborador?", "curto", obrig=False, condicoes=cadastro,
+             descricao="Se alguém já tem as mesmas permissões, o TI copia as dele.")
     pergunta("descricao", "Descreva o que aconteceu", "longo",
              descricao="O que você estava fazendo, o que apareceu na tela, desde quando acontece.")
     pergunta("anexo", "Foto ou print", "anexo", obrig=False)
