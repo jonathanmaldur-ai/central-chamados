@@ -577,7 +577,7 @@ def formulario(glpi):
     def lista(opcoes):
         return {"options": {uid("op-" + o): o for o in opcoes}, "is_multiple_dropdown": False}
 
-    setores = ["Frente de caixa", "Estoque", "Gerência", "Administrativo", "Diretoria", "E-commerce", "CD"]
+    setores = ["Frente de caixa", "Vendas", "Estoque", "Gerência", "Administrativo", "Diretoria", "E-commerce", "CD"]
     pergunta("quem", "Quem está abrindo o chamado?", "curto")
     pergunta("setor", "Setor", "lista", extra=lista(setores))
     pergunta("grupo", "Qual o problema?", "lista", extra=lista(grupos),
