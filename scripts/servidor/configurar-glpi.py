@@ -617,7 +617,7 @@ def formulario(glpi):
     pergunta("csetor", "Setor do colaborador", "lista", extra=lista(setores), condicoes=cadastro)
     unidades_loja = [f"{u['Código']} {u['Nome']}" for u in ler_tsv("unidades.tsv")]
     pergunta("cunidade", "Unidade do colaborador", "lista", extra=lista(unidades_loja), condicoes=cadastro)
-    acessos = ["Computador (Windows)", "E-mail", "PDV (frente de caixa)", "Administrativo"]
+    acessos = ["Computador (Windows)", "E-mail", "PDV (frente de caixa)", "Mista (vendas e caixa)", "Administrativo"]
     pergunta("cacessos", "Acessos que vai precisar", "caixas", extra={"options": lista(acessos)["options"]},
              condicoes=cadastro, descricao="Pode marcar mais de um.")
     pergunta("ccopia", "Mesmos acessos de qual colaborador?", "curto", obrig=False, condicoes=cadastro,
