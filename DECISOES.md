@@ -68,6 +68,7 @@
 | 63 | Só o cadastro em "Criação e alteração de usuários" | Em 03/12/2026: as lojas abriam "Alteração de função, cargo ou unidade" para pedir usuário novo. Os três problemas de alteração (função, cargo ou unidade; permissões; dados cadastrais) saem do formulário e o grupo fica só com **Cadastro de novo colaborador**. Agora são 248 problemas. No GLPI ficam escondidos, sem apagar, porque já têm chamados. Mudança de função ou de permissões de quem já trabalha vai por **Bloqueio e recuperação > Usuário sem permissão** ou **Geral / Outros**. |
 | 64 | Setor Vendas | Em 03/12/2026: a pedido do responsável, **Vendas** entra nas listas "Setor" (de quem abre o chamado) e "Setor do colaborador" (cadastro), logo depois de Frente de caixa. As respostas antigas não mudam. |
 | 65 | Acesso Mista | Em 18/12/2026: a pedido do responsável, **Mista (vendas e caixa)** entra em "Acessos que vai precisar" do cadastro de colaborador, depois do PDV, para o cargo de atendente de loja mista. As respostas antigas não mudam. |
+| 66 | Acesso Estoquista | Em 18/12/2026: a pedido do responsável, **Estoquista** entra em "Acessos que vai precisar" do cadastro de colaborador, depois de Mista. As respostas antigas não mudam. |
 
 ## Pendentes
 
